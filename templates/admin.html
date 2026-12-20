@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Admin | ResourceHub{% endblock %}
+{% block content %}
+<span class="eyebrow">ADMINISTRATION</span><h1>Pending resource approvals</h1>
+<p class="muted">Review shared materials before making them available to all students.</p>
+{% if resources %}
+<div class="resource-grid">
+{% for item in resources %}
+  <article class="resource-card">
+    <span class="tag">{{ item.subject }} · Semester {{ item.semester }}</span>
+    <h3>{{ item.title }}</h3><p>{{ item.description or 'No description provided.' }}</p>
+    <div class="meta">Uploaded by {{ item.uploader }} · {{ item.original_filename }}</div>
+    <div class="actions">
+      <form method="post" action="{{ url_for('moderate_resource', resource_id=item.id, action='approve') }}"><button type="submit">Approve</button></form>
+      <form method="post" action="{{ url_for('moderate_resource', resource_id=item.id, action='reject') }}"><button class="danger-button" type="submit">Reject</button></form>
+    </div>
+  </article>
+{% endfor %}
+</div>
+{% else %}<div class="empty-state"><h3>Nothing waiting for review</h3><p>New uploads will appear here.</p></div>{% endif %}
+{% endblock %}
