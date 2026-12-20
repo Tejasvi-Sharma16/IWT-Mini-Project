@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Browse Resources | ResourceHub{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="eyebrow">LEARN TOGETHER · SHARE KNOWLEDGE</span>
+  <h1>Study resources, <span>shared by students.</span></h1>
+  <p>Find notes, presentations and question papers shared by your learning community.</p>
+  <form class="search-form" method="get" action="{{ url_for('index') }}">
+    <input name="q" value="{{ q }}" placeholder="Search by title, subject or keyword">
+    <select name="subject">
+      <option value="">All subjects</option>
+      {% for item in subjects %}<option value="{{ item }}" {% if selected_subject == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+    </select>
+    <button type="submit">Search</button>
+  </form>
+</section>
+<div class="section-heading">
+  <div><h2>Available resources</h2><p>Approved materials from student contributors</p></div>
+  {% if session.get('user_id') %}<a class="button" href="{{ url_for('upload') }}">+ Share a resource</a>{% endif %}
+</div>
+{% if resources %}
+<div class="resource-grid">
+  {% for item in resources %}
+  <article class="resource-card">
+    <div class="file-icon">📄</div>
+    <span class="tag">{{ item.subject }}</span>
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.description or 'No description provided.' }}</p>
+    <div class="meta">Semester {{ item.semester }} · Shared by {{ item.uploader }}</div>
+    {% if session.get('user_id') %}
+      <a class="button button-full" href="{{ url_for('download', resource_id=item.id) }}">Download resource</a>
+    {% else %}
+      <a class="button button-full" href="{{ url_for('login') }}">Login to download</a>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><div>📚</div><h3>No resources found</h3><p>Try another search, or log in and share the first resource.</p></div>
+{% endif %}
+{% endblock %}

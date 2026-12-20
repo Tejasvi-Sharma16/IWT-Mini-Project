@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Upload Resource | ResourceHub{% endblock %}
+{% block content %}
+<div class="form-card wide">
+  <span class="eyebrow">CONTRIBUTE TO THE LIBRARY</span><h1>Upload a study resource</h1>
+  <p class="muted">Your upload will be visible to everyone after admin approval.</p>
+  <form method="post" enctype="multipart/form-data" class="stack-form">
+    <label>Resource title<input name="title" required maxlength="180" placeholder="e.g. DBMS Unit 1 Notes"></label>
+    <label>Subject<input name="subject" required placeholder="e.g. Database Management System"></label>
+    <label>Semester
+      <select name="semester" required><option value="">Select semester</option>{% for n in range(1,9) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}</select>
+    </label>
+    <label>Description<textarea name="description" rows="4" placeholder="Briefly describe this material"></textarea></label>
+    <label>Choose file<input type="file" name="resource_file" required accept=".pdf,.ppt,.pptx,.doc,.docx"></label>
+    <small class="muted">Allowed: PDF, PPT, PPTX, DOC, DOCX · Maximum size: 10 MB</small>
+    <button type="submit">Upload resource</button>
+  </form>
+</div>
+{% endblock %}

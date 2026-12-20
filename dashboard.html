@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | ResourceHub{% endblock %}
+{% block content %}
+<section class="dashboard-head">
+  <span class="eyebrow">STUDENT DASHBOARD</span>
+  <h1>Hello, {{ session.get('name') }} 👋</h1>
+  <p class="muted">Manage your contributions to the shared library.</p>
+  <div class="stat-card"><strong>{{ total_uploads }}</strong><span>Your total uploads</span></div>
+  <a class="button" href="{{ url_for('upload') }}">+ Upload new resource</a>
+</section>
+<div class="section-heading"><div><h2>My uploads</h2><p>Approval status of your shared resources</p></div></div>
+{% if resources %}
+<div class="table-wrap"><table><thead><tr><th>Title</th><th>Subject</th><th>Status</th><th>Uploaded</th></tr></thead><tbody>
+{% for item in resources %}<tr><td>{{ item.title }}</td><td>{{ item.subject }}</td><td><span class="status {{ item.status }}">{{ item.status }}</span></td><td>{{ item.created_at.strftime('%d %b %Y') }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty-state"><h3>You haven't uploaded anything yet.</h3><p>Share your first set of notes with other students.</p></div>{% endif %}
+{% endblock %}
